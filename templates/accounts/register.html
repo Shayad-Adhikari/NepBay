@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Register - NepBay{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h2 class="text-primary">Create Your Account</h2>
+                        <p class="text-muted">Join NepBay and start buying or selling today</p>
+                    </div>
+
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.first_name|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.last_name|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.username|as_crispy_field }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.email|as_crispy_field }}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.password1|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.password2|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.phone_number|as_crispy_field }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.address|as_crispy_field }}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.city|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.postal_code|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check">
+                                {{ form.is_seller }}
+                                <label class="form-check-label" for="{{ form.is_seller.id_for_label }}">
+                                    Register as a Seller
+                                </label>
+                                <small class="form-text text-muted d-block">
+                                    Check this if you want to sell products on NepBay
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>Create Account
+                            </button>
+                        </div>
+
+                        <div class="text-center">
+                            <p class="text-muted">
+                                Already have an account? 
+                                <a href="{% url 'login' %}" class="text-primary">Sign in here</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="row mt-4">
+                <div class="col-md-4 text-center">
+                    <div class="bg-light rounded p-3">
+                        <i class="fas fa-shield-alt fa-2x text-primary mb-2"></i>
+                        <h6>Secure Shopping</h6>
+                        <small class="text-muted">Safe and protected transactions</small>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="bg-light rounded p-3">
+                        <i class="fas fa-truck fa-2x text-accent mb-2"></i>
+                        <h6>Fast Delivery</h6>
+                        <small class="text-muted">Quick delivery across Nepal</small>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="bg-light rounded p-3">
+                        <i class="fas fa-headset fa-2x text-primary mb-2"></i>
+                        <h6>24/7 Support</h6>
+                        <small class="text-muted">Round-the-clock assistance</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
+

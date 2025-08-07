@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}NepBay - Nepal's Premier E-commerce Platform{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Welcome to NepBay</h1>
+                <p class="lead mb-4">Nepal's premier e-commerce platform where you can buy, sell, and bid on amazing products from across the country.</p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'products:product_list' %}" class="btn btn-light btn-lg">Shop Products</a>
+                    <a href="{% url 'products:auction_list' %}" class="btn btn-outline-light btn-lg">Browse Auctions</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="{% static 'logo/logo.svg' %}" alt="NepBay" class="img-fluid" style="max-width: 300px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Categories -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="text-center mb-4">Shop by Category</h2>
+            </div>
+        </div>
+        <div class="row">
+            {% for category in categories %}
+            <div class="col-md-4 col-lg-2 mb-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        {% if category.image %}
+                            <img src="{{ category.image.url }}" alt="{{ category.name }}" class="img-fluid mb-3" style="height: 80px; object-fit: cover;">
+                        {% else %}
+                            <i class="fas fa-box fa-3x text-muted mb-3"></i>
+                        {% endif %}
+                        <h6 class="card-title">{{ category.name }}</h6>
+                        <a href="{% url 'products:category_detail' category.slug %}" class="btn btn-sm btn-outline-primary">Browse</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'products:categories' %}" class="btn btn-primary">Browse All Categories</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="text-center mb-4">Featured Products</h2>
+            </div>
+        </div>
+        <div class="row">
+            {% for product in featured_products %}
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100">
+                    {% if product.get_primary_image %}
+                        <img src="{{ product.get_primary_image.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-image fa-3x text-muted"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h6 class="card-title">{{ product.name }}</h6>
+                        <p class="card-text text-muted">{{ product.short_description|truncatewords:10 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">NPR {{ product.price }}</span>
+                            {% if product.get_discount_percentage > 0 %}
+                                <span class="badge bg-danger">{{ product.get_discount_percentage }}% OFF</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <div class="d-grid">
+                            <a href="{% url 'products:product_detail' product.slug %}" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'products:product_list' %}" class="btn btn-primary">View All Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Auctions -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="text-center mb-4">Featured Auctions</h2>
+            </div>
+        </div>
+        <div class="row">
+            {% for auction in featured_auctions %}
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100">
+                    {% if auction.get_primary_image %}
+                        <img src="{{ auction.get_primary_image.image.url }}" class="card-img-top" alt="{{ auction.title }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-gavel fa-3x text-muted"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h6 class="card-title">{{ auction.title }}</h6>
+                        <p class="card-text text-muted">{{ auction.short_description|truncatewords:10 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">NPR {{ auction.current_bid|default:auction.starting_bid }}</span>
+                            <span class="badge badge-auction">{{ auction.total_bids }} bids</span>
+                        </div>
+                        {% if auction.get_time_remaining %}
+                            <small class="text-muted">Ends in {{ auction.get_time_remaining.days }}d {{ auction.get_time_remaining.seconds|floatformat:0 }}h</small>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <div class="d-grid">
+                            <a href="{% url 'products:auction_detail' auction.slug %}" class="btn btn-primary btn-sm">View Auction</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'products:auction_list' %}" class="btn btn-primary">View All Auctions</a>
+        </div>
+    </div>
+</section>
+
+<!-- Ending Soon Auctions -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="text-center mb-4">Ending Soon</h2>
+            </div>
+        </div>
+        <div class="row">
+            {% for auction in ending_soon_auctions %}
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 border-danger">
+                    {% if auction.get_primary_image %}
+                        <img src="{{ auction.get_primary_image.image.url }}" class="card-img-top" alt="{{ auction.title }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-gavel fa-3x text-muted"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h6 class="card-title">{{ auction.title }}</h6>
+                        <p class="card-text text-muted">{{ auction.short_description|truncatewords:8 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">NPR {{ auction.current_bid|default:auction.starting_bid }}</span>
+                            <span class="badge bg-danger">Ending Soon</span>
+                        </div>
+                        {% if auction.get_time_remaining %}
+                            <small class="text-danger fw-bold">Ends in {{ auction.get_time_remaining.days }}d {{ auction.get_time_remaining.seconds|floatformat:0 }}h</small>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <div class="d-grid">
+                            <a href="{% url 'products:auction_detail' auction.slug %}" class="btn btn-danger btn-sm">Bid Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Best Sellers -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="text-center mb-4">Best Sellers</h2>
+            </div>
+        </div>
+        <div class="row">
+            {% for product in bestseller_products %}
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100">
+                    {% if product.get_primary_image %}
+                        <img src="{{ product.get_primary_image.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-image fa-3x text-muted"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h6 class="card-title">{{ product.name }}</h6>
+                        <p class="card-text text-muted">{{ product.short_description|truncatewords:10 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price">NPR {{ product.price }}</span>
+                            <span class="badge badge-featured">Best Seller</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <div class="d-grid">
+                            <a href="{% url 'products:product_detail' product.slug %}" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose NepBay -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="text-center mb-5">Why Choose NepBay?</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 text-center mb-4">
+                <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                <h5>Secure Shopping</h5>
+                <p class="text-muted">Safe and secure transactions with buyer protection</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <i class="fas fa-truck fa-3x text-primary mb-3"></i>
+                <h5>Fast Delivery</h5>
+                <p class="text-muted">Quick delivery across Nepal with tracking</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <i class="fas fa-gavel fa-3x text-primary mb-3"></i>
+                <h5>Live Auctions</h5>
+                <p class="text-muted">Bid on unique items in real-time auctions</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+                <h5>24/7 Support</h5>
+                <p class="text-muted">Round-the-clock customer support</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function addToCart(productId) {
+    // For now, just show a message
+    alert('Product added to cart! (Feature coming soon)');
+}
+</script>
+{% endblock %} 
